@@ -1,1 +1,86 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교육자료실</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>교육자료실</h1>
+  <p>즐겁고 유익한 수업을 위한 교육 자료 모음</p>
+</header>
+
+<main class="container">
+
+  <section class="panel">
+    <h2>학년 선택</h2>
+    <div class="button-group" id="grade">
+      <button class="choice-btn" data-value="1">1학년</button>
+      <button class="choice-btn" data-value="2">2학년</button>
+      <button class="choice-btn" data-value="3">3학년</button>
+      <button class="choice-btn" data-value="4">4학년</button>
+      <button class="choice-btn" data-value="5">5학년</button>
+      <button class="choice-btn" data-value="6">6학년</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>학기 선택</h2>
+    <div class="button-group" id="semester">
+      <button class="choice-btn" data-value="1">1학기</button>
+      <button class="choice-btn" data-value="2">2학기</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>과목 선택</h2>
+    <div class="button-group" id="subject">
+      <button class="choice-btn" data-value="국어">국어</button>
+      <button class="choice-btn" data-value="수학">수학</button>
+      <button class="choice-btn" data-value="사회">사회</button>
+      <button class="choice-btn" data-value="과학">과학</button>
+      <button class="choice-btn" data-value="도덕">도덕</button>
+      <button class="choice-btn" data-value="체육">체육</button>
+      <button class="choice-btn" data-value="미술">미술</button>
+      <button class="choice-btn" data-value="음악">음악</button>
+      <button class="choice-btn" data-value="실과">실과</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>단원 선택</h2>
+    <div class="button-group" id="unit">
+      <button class="choice-btn" data-value="1단원">1단원</button>
+      <button class="choice-btn" data-value="2단원">2단원</button>
+      <button class="choice-btn" data-value="3단원">3단원</button>
+      <button class="choice-btn" data-value="4단원">4단원</button>
+      <button class="choice-btn" data-value="5단원">5단원</button>
+      <button class="choice-btn" data-value="6단원">6단원</button>
+      <button class="choice-btn" data-value="7단원">7단원</button>
+      <button class="choice-btn" data-value="8단원">8단원</button>
+    </div>
+
+    <button class="search-btn" onclick="searchResources()">
+      검색하기
+    </button>
+  </section>
+
+  <section class="quick-links">
+    <button class="quick-card" onclick="location.href='results.html?category=창체'">
+      창체 자료실
+    </button>
+    <button class="quick-card" onclick="location.href='results.html?category=기타'">
+      기타 자료실
+    </button>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
