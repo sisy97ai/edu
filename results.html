@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교육자료실 검색 결과</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>교육자료실</h1>
+  <p>검색 결과</p>
+</header>
+
+<main class="container">
+  <section class="panel">
+    <h2 id="resultTitle">자료 검색 결과</h2>
+    <p id="resultDescription"></p>
+    <div id="resultList"></div>
+    <button class="search-btn" onclick="location.href='index.html'">
+      처음으로 돌아가기
+    </button>
+  </section>
+</main>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyhKqR4ggYqMefxz-hnMtJBAGx6rwE05yDZd4dTAldd-kiw93ahWtR6TheDlwgaa4bF/exec";
+
+const params = new URLSearchParams(location.search);
+const category = params.get("category");
+const grade = params.get("grade");
+const semester = params.get("semester");
+const subject = params.get("subject");
+const unit = params.get("unit");
+
+const title = document.getElementById("resultTitle");
+const description = document.getElementById("resultDescription");
+const resultList = document.getElementById("resultList");
+
+if (category) {
+  title.textContent = category + " 자료실";
+} else {
+  title.textContent = (grade || "") + "학년 " + (subject || "") + " 자료실";
+  description.textContent =
+    (semester ? semester + "학기 · " : "") + (unit || "");
+}
+
+async function loadResources() {
+  resultList.textContent = "자료를 불러오는 중입니다.";
+
+  try {
+    const response = await fetch(API_URL);
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error("자료를 불러오지 못했습니다.");
+    }
+
+    let items = result.data || [];
+
+    if (category) {
+      items = items.filter(item => item["구분"] === category);
+    } else {
+      items = items.filter(item =>
+        item["구분"] === "교과" &&
+        String(item["학년"]) === String(grade) &&
+        String(item["과목"]) === subject &&
+        String(item["단원"]) === unit &&
+        (!["국어", "수학", "사회", "과학"].includes(subject) ||
+          String(item["학기"]) === String(semester))
+      );
+    }
+
+    resultList.innerHTML = "";
+
+    if (items.length === 0) {
+      resultList.textContent = "등록된 자료가 없습니다.";
+      return;
+    }
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "panel";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item["자료이름"] || "이름 없는 자료";
+
+      const note = document.createElement("p");
+      note.textContent = item["비고"] || "";
+
+      const type = document.createElement("p");
+      type.textContent = "자료 종류: " + (item["자료종류"] || "");
+
+      const link = document.createElement("a");
+      link.href = item["외부링크"] || "#";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "자료 열기";
+
+      card.append(heading, note, type, link);
+      resultList.appendChild(card);
+    });
+
+  } catch (error) {
+    resultList.textContent =
+      "자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    console.error(error);
+  }
+}
+
+loadResources();
+</script>
+
+</body>
+</html>
