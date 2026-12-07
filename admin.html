@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교육자료실 자료 등록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>교육자료실</h1>
+  <p>새로운 교육 자료 등록</p>
+</header>
+
+<main class="container">
+
+  <section class="panel">
+    <h2>자료 구분</h2>
+    <div class="button-group" id="category">
+      <button class="choice-btn selected" data-value="교과">교과</button>
+      <button class="choice-btn" data-value="창체">창체</button>
+      <button class="choice-btn" data-value="기타">기타</button>
+    </div>
+  </section>
+
+  <section class="panel" id="curriculum">
+    <h2>학년</h2>
+    <div class="button-group" id="grade">
+      <button class="choice-btn" data-value="1">1학년</button>
+      <button class="choice-btn" data-value="2">2학년</button>
+      <button class="choice-btn" data-value="3">3학년</button>
+      <button class="choice-btn" data-value="4">4학년</button>
+      <button class="choice-btn" data-value="5">5학년</button>
+      <button class="choice-btn" data-value="6">6학년</button>
+    </div>
+
+    <h2 style="margin-top:25px;">학기</h2>
+    <div class="button-group" id="semester">
+      <button class="choice-btn" data-value="1">1학기</button>
+      <button class="choice-btn" data-value="2">2학기</button>
+    </div>
+
+    <h2 style="margin-top:25px;">과목</h2>
+    <div class="button-group" id="subject">
+      <button class="choice-btn" data-value="국어">국어</button>
+      <button class="choice-btn" data-value="수학">수학</button>
+      <button class="choice-btn" data-value="사회">사회</button>
+      <button class="choice-btn" data-value="과학">과학</button>
+      <button class="choice-btn" data-value="도덕">도덕</button>
+      <button class="choice-btn" data-value="체육">체육</button>
+      <button class="choice-btn" data-value="미술">미술</button>
+      <button class="choice-btn" data-value="음악">음악</button>
+      <button class="choice-btn" data-value="실과">실과</button>
+    </div>
+
+    <h2 style="margin-top:25px;">단원</h2>
+    <div class="button-group" id="unit">
+      <button class="choice-btn" data-value="1단원">1단원</button>
+      <button class="choice-btn" data-value="2단원">2단원</button>
+      <button class="choice-btn" data-value="3단원">3단원</button>
+      <button class="choice-btn" data-value="4단원">4단원</button>
+      <button class="choice-btn" data-value="5단원">5단원</button>
+      <button class="choice-btn" data-value="6단원">6단원</button>
+      <button class="choice-btn" data-value="7단원">7단원</button>
+      <button class="choice-btn" data-value="8단원">8단원</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>자료 종류</h2>
+    <div class="button-group" id="type">
+      <button class="choice-btn" data-value="게임">게임</button>
+      <button class="choice-btn" data-value="영상">영상</button>
+      <button class="choice-btn" data-value="기타">기타</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>자료 이름</h2>
+    <input id="name" type="text" placeholder="자료 이름을 입력하세요" style="width:100%;padding:14px;font-size:16px;">
+
+    <h2 style="margin-top:25px;">간단한 설명 (비고)</h2>
+    <textarea id="note" placeholder="자료에 대한 간단한 설명을 입력하세요" style="width:100%;min-height:100px;padding:14px;font-size:16px;"></textarea>
+
+    <h2 style="margin-top:25px;">외부 링크</h2>
+    <input id="url" type="url" placeholder="https://..." style="width:100%;padding:14px;font-size:16px;">
+
+    <button class="choice-btn" type="button" onclick="checkLink()" style="margin-top:12px;">
+      링크 확인
+    </button>
+
+    <button class="search-btn" type="button" onclick="alert('자료 저장 기능은 다음 단계에서 연결합니다.')">
+      자료 등록하기
+    </button>
+  </section>
+
+  <button class="choice-btn" onclick="location.href='index.html'">
+    홈페이지로 돌아가기
+  </button>
+
+</main>
+
+<script>
+const selected = {
+  category: "교과",
+  grade: "",
+  semester: "",
+  subject: "",
+  unit: "",
+  type: ""
+};
+
+document.querySelectorAll(".button-group").forEach(group => {
+  group.querySelectorAll(".choice-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      group.querySelectorAll(".choice-btn").forEach(btn =>
+        btn.classList.remove("selected")
+      );
+
+      button.classList.add("selected");
+      selected[group.id] = button.dataset.value;
+    });
+  });
+});
+
+document.getElementById("category").addEventListener("click", () => {
+  const isCurriculum = selected.category === "교과";
+  document.getElementById("curriculum").style.display =
+    isCurriculum ? "block" : "none";
+});
+
+function checkLink() {
+  const url = document.getElementById("url").value.trim();
+
+  try {
+    const parsed = new URL(url);
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error();
+    }
+    window.open(parsed.href, "_blank", "noopener,noreferrer");
+  } catch (error) {
+    alert("올바른 http 또는 https 링크를 입력해 주세요.");
+  }
+}
+</script>
+
+</body>
+</html>
