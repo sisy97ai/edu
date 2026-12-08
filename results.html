@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -39,12 +38,23 @@ const title = document.getElementById("resultTitle");
 const description = document.getElementById("resultDescription");
 const resultList = document.getElementById("resultList");
 
+function normalizeUnit(value) {
+  return String(value || "").trim().replace(/\s/g, "");
+}
+
+function unitNumber(value) {
+  const match = normalizeUnit(value).match(/\d+/);
+  return match ? Number(match[0]) : Number.MAX_SAFE_INTEGER;
+}
+
 if (category) {
   title.textContent = category + " 자료실";
 } else {
   title.textContent = (grade || "") + "학년 " + (subject || "") + " 자료실";
-  description.textContent =
-    (semester ? semester + "학기 · " : "") + (unit || "");
+  const details = [];
+  if (semester) details.push(semester + "학기");
+  if (unit) details.push(unit);
+  description.textContent = details.join(" · ") || "전체 단원 자료";
 }
 
 async function loadResources() {
@@ -66,11 +76,27 @@ async function loadResources() {
       items = items.filter(item =>
         item["구분"] === "교과" &&
         String(item["학년"]) === String(grade) &&
-        String(item["과목"]) === subject &&
-        String(item["단원"]) === unit &&
+        String(item["과목"]) === String(subject) &&
         (!["국어", "수학", "사회", "과학"].includes(subject) ||
-          String(item["학기"]) === String(semester))
+          String(item["학기"]) === String(semester)) &&
+        (!unit || normalizeUnit(item["단원"]) === normalizeUnit(unit))
       );
+
+      // 단원/영역 순서대로 정렬. 숫자 단원은 1, 2, 3 ... 오름차순.
+      if (["체육", "미술", "음악"].includes(subject)) {
+        const order = {
+          "체육": ["표현", "게임", "기초운동", "경쟁", "도전", "건강", "안전"],
+          "미술": ["감상", "그리기", "만들기", "표현", "디자인"],
+          "음악": ["기악", "감상", "가창", "창작"]
+        }[subject];
+        items.sort((a, b) => {
+          const ai = order.indexOf(String(a["단원"] || ""));
+          const bi = order.indexOf(String(b["단원"] || ""));
+          return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+        });
+      } else {
+        items.sort((a, b) => unitNumber(a["단원"]) - unitNumber(b["단원"]));
+      }
     }
 
     resultList.innerHTML = "";
@@ -93,13 +119,22 @@ async function loadResources() {
       const type = document.createElement("p");
       type.textContent = "자료 종류: " + (item["자료종류"] || "");
 
+      const unitInfo = document.createElement("p");
+      if (!category && item["단원"]) {
+        const label = ["체육", "미술", "음악"].includes(subject) ? "영역: " : "단원: ";
+        const rawUnit = String(item["단원"]);
+        unitInfo.textContent = label + (/^\d+$/.test(rawUnit) ? rawUnit + "단원" : rawUnit);
+      }
+
       const link = document.createElement("a");
       link.href = item["외부링크"] || "#";
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "자료 열기";
 
-      card.append(heading, note, type, link);
+      card.append(heading, note, type);
+      if (unitInfo.textContent) card.appendChild(unitInfo);
+      card.appendChild(link);
       resultList.appendChild(card);
     });
 
