@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,11 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>교육자료실</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .site-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 0;
+    }
+    .admin-gear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #d5deeb;
+      border-radius: 50%;
+      background: #fff;
+      color: #52627a;
+      font-size: 17px;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .admin-gear:hover {
+      background: #eef3f9;
+    }
+  </style>
 </head>
 <body>
 
 <header>
-  <h1>교육자료실</h1>
+  <h1 class="site-title">
+    교육자료실
+    <a class="admin-gear"
+       href="https://script.google.com/macros/s/AKfycbyhKqR4ggYqMefxz-hnMtJBAGx6rwE05yDZd4dTAldd-kiw93ahWtR6TheDlwgaa4bF/exec?page=admin"
+       aria-label="관리자 페이지"
+       title="관리자 페이지">⚙</a>
+  </h1>
   <p>즐겁고 유익한 수업을 위한 교육 자료 모음</p>
 </header>
 
@@ -19,8 +50,6 @@
   <section class="panel">
     <h2>학년 선택</h2>
     <div class="button-group" id="grade">
-      <button class="choice-btn" data-value="1">1학년</button>
-      <button class="choice-btn" data-value="2">2학년</button>
       <button class="choice-btn" data-value="3">3학년</button>
       <button class="choice-btn" data-value="4">4학년</button>
       <button class="choice-btn" data-value="5">5학년</button>
@@ -52,7 +81,7 @@
   </section>
 
   <section class="panel">
-    <h2>단원 선택</h2>
+    <h2>단원 선택 (선택 사항)</h2>
     <div class="button-group" id="unit">
       <button class="choice-btn" data-value="1단원">1단원</button>
       <button class="choice-btn" data-value="2단원">2단원</button>
@@ -80,15 +109,6 @@
       기타 자료실
     </button>
   </section>
-
-  <!-- 관리자 자료 등록 버튼 -->
-  <section class="panel" style="margin-top:25px; text-align:center;">
-    <button class="search-btn"
-      onclick="location.href='admin.html'">
-      관리자 자료 등록
-    </button>
-  </section>
-
 </main>
 
 <script src="script.js"></script>
