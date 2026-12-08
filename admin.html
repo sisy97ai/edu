@@ -1,242 +1,112 @@
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>교육자료실 자료 등록</title>
+  <title>교육자료실</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
+<header style="position:relative;">
+  <a href="https://script.google.com/macros/s/AKfycbyhKqR4ggYqMefxz-hnMtJBAGx6rwE05yDZd4dTAldd-kiw93ahWtR6TheDlwgaa4bF/exec?page=admin"
+     style="position:absolute; right:20px; top:18px; padding:7px 12px; border:1px solid #d5deeb; border-radius:8px; background:#fff; color:#52627a; font-size:13px; text-decoration:none;">
+    관리자
+  </a>
   <h1>교육자료실</h1>
-  <p>관리자 자료 등록</p>
+  <p>즐겁고 유익한 수업을 위한 교육 자료 모음</p>
 </header>
 
 <main class="container">
 
   <section class="panel">
-    <h2>자료 구분</h2>
-    <div class="button-group" id="category">
-      <button type="button" class="choice-btn selected" data-value="교과">교과</button>
-      <button type="button" class="choice-btn" data-value="창체">창체</button>
-      <button type="button" class="choice-btn" data-value="기타">기타</button>
-    </div>
-  </section>
-
-  <section class="panel" id="curriculum">
-    <h2>학년</h2>
+    <h2>학년 선택</h2>
     <div class="button-group" id="grade">
-      <button type="button" class="choice-btn" data-value="1">1학년</button>
-      <button type="button" class="choice-btn" data-value="2">2학년</button>
-      <button type="button" class="choice-btn" data-value="3">3학년</button>
-      <button type="button" class="choice-btn" data-value="4">4학년</button>
-      <button type="button" class="choice-btn" data-value="5">5학년</button>
-      <button type="button" class="choice-btn" data-value="6">6학년</button>
+      <button class="choice-btn" data-value="3">3학년</button>
+      <button class="choice-btn" data-value="4">4학년</button>
+      <button class="choice-btn" data-value="5">5학년</button>
+      <button class="choice-btn" data-value="6">6학년</button>
     </div>
+  </section>
 
-    <h2 style="margin-top:25px;">학기</h2>
+  <section class="panel">
+    <h2>학기 선택</h2>
     <div class="button-group" id="semester">
-      <button type="button" class="choice-btn" data-value="1">1학기</button>
-      <button type="button" class="choice-btn" data-value="2">2학기</button>
+      <button class="choice-btn" data-value="1">1학기</button>
+      <button class="choice-btn" data-value="2">2학기</button>
     </div>
+  </section>
 
-    <h2 style="margin-top:25px;">과목</h2>
+  <section class="panel">
+    <h2>과목 선택</h2>
     <div class="button-group" id="subject">
-      <button type="button" class="choice-btn" data-value="국어">국어</button>
-      <button type="button" class="choice-btn" data-value="수학">수학</button>
-      <button type="button" class="choice-btn" data-value="사회">사회</button>
-      <button type="button" class="choice-btn" data-value="과학">과학</button>
-      <button type="button" class="choice-btn" data-value="도덕">도덕</button>
-      <button type="button" class="choice-btn" data-value="체육">체육</button>
-      <button type="button" class="choice-btn" data-value="미술">미술</button>
-      <button type="button" class="choice-btn" data-value="음악">음악</button>
-      <button type="button" class="choice-btn" data-value="실과">실과</button>
+      <button class="choice-btn" data-value="국어">국어</button>
+      <button class="choice-btn" data-value="수학">수학</button>
+      <button class="choice-btn" data-value="사회">사회</button>
+      <button class="choice-btn" data-value="과학">과학</button>
+      <button class="choice-btn" data-value="도덕">도덕</button>
+      <button class="choice-btn" data-value="체육">체육</button>
+      <button class="choice-btn" data-value="미술">미술</button>
+      <button class="choice-btn" data-value="음악">음악</button>
+      <button class="choice-btn" data-value="실과">실과</button>
     </div>
+  </section>
 
-    <h2 style="margin-top:25px;">단원</h2>
+  <section class="panel">
+    <h2>단원 선택 (선택 사항)</h2>
     <div class="button-group" id="unit">
-      <button type="button" class="choice-btn" data-value="1단원">1단원</button>
-      <button type="button" class="choice-btn" data-value="2단원">2단원</button>
-      <button type="button" class="choice-btn" data-value="3단원">3단원</button>
-      <button type="button" class="choice-btn" data-value="4단원">4단원</button>
-      <button type="button" class="choice-btn" data-value="5단원">5단원</button>
-      <button type="button" class="choice-btn" data-value="6단원">6단원</button>
-      <button type="button" class="choice-btn" data-value="7단원">7단원</button>
-      <button type="button" class="choice-btn" data-value="8단원">8단원</button>
+      <button class="choice-btn" data-value="1단원">1단원</button>
+      <button class="choice-btn" data-value="2단원">2단원</button>
+      <button class="choice-btn" data-value="3단원">3단원</button>
+      <button class="choice-btn" data-value="4단원">4단원</button>
+      <button class="choice-btn" data-value="5단원">5단원</button>
+      <button class="choice-btn" data-value="6단원">6단원</button>
+      <button class="choice-btn" data-value="7단원">7단원</button>
+      <button class="choice-btn" data-value="8단원">8단원</button>
     </div>
+
+    <button class="search-btn" onclick="searchResources()">
+      검색하기
+    </button>
   </section>
 
-  <section class="panel">
-    <h2>자료 종류</h2>
-    <div class="button-group" id="type">
-      <button type="button" class="choice-btn" data-value="게임">게임</button>
-      <button type="button" class="choice-btn" data-value="영상">영상</button>
-      <button type="button" class="choice-btn" data-value="기타">기타</button>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>자료 이름</h2>
-    <input id="name" type="text" placeholder="자료 이름" required
-      style="width:100%;padding:14px;font-size:16px;">
-
-    <h2 style="margin-top:25px;">간단한 설명 (비고)</h2>
-    <textarea id="note" placeholder="자료에 대한 간단한 설명"
-      style="width:100%;min-height:100px;padding:14px;font-size:16px;"></textarea>
-
-    <h2 style="margin-top:25px;">외부 링크</h2>
-    <input id="url" type="url" placeholder="https://..." required
-      style="width:100%;padding:14px;font-size:16px;">
-
-    <button type="button" class="choice-btn"
-      onclick="checkLink()" style="margin-top:12px;">
-      링크 확인
+  <section class="quick-links">
+    <button class="quick-card"
+      onclick="location.href='results.html?category=창체'">
+      창체 자료실
     </button>
 
-    <h2 style="margin-top:25px;">관리자 비밀번호</h2>
-    <input id="password" type="password" placeholder="관리자 비밀번호"
-      autocomplete="current-password"
-      style="width:100%;padding:14px;font-size:16px;">
-
-    <button type="button" class="search-btn" id="saveButton"
-      onclick="saveResource()">
-      자료 등록하기
+    <button class="quick-card"
+      onclick="location.href='results.html?category=기타'">
+      기타 자료실
     </button>
-
-    <p id="message" role="status"></p>
   </section>
-
-  <button type="button" class="choice-btn"
-    onclick="location.href='index.html'">
-    홈페이지로 돌아가기
-  </button>
-
 </main>
 
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbyhKqR4ggYqMefxz-hnMtJBAGx6rwE05yDZd4dTAldd-kiw93ahWtR6TheDlwgaa4bF/exec";
-
-const selected = {
-  category: "교과",
-  grade: "",
-  semester: "",
-  subject: "",
-  unit: "",
-  type: ""
-};
-
-// 선택 버튼 작동
-document.querySelectorAll(".button-group").forEach(group => {
-  group.querySelectorAll(".choice-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      group.querySelectorAll(".choice-btn").forEach(btn =>
-        btn.classList.remove("selected")
-      );
-
-      button.classList.add("selected");
-      selected[group.id] = button.dataset.value;
-
-      if (group.id === "category") {
-        document.getElementById("curriculum").style.display =
-          selected.category === "교과" ? "block" : "none";
-      }
-    });
-  });
-});
-
-// 링크 확인
-function checkLink() {
-  const value = document.getElementById("url").value.trim();
-
-  try {
-    const parsed = new URL(value);
-
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw new Error();
-    }
-
-    window.open(parsed.href, "_blank", "noopener,noreferrer");
-  } catch (error) {
-    alert("올바른 외부 링크를 입력해 주세요.");
-  }
-}
-
-// 자료 등록
-async function saveResource() {
-  const name = document.getElementById("name").value.trim();
-  const note = document.getElementById("note").value.trim();
-  const url = document.getElementById("url").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
-  const saveButton = document.getElementById("saveButton");
-
-  if (!name || !url || !password) {
-    alert("자료 이름, 외부 링크, 관리자 비밀번호를 입력해 주세요.");
-    return;
-  }
-
-  if (selected.category === "교과") {
-    if (!selected.grade || !selected.subject || !selected.unit) {
-      alert("학년, 과목, 단원을 선택해 주세요.");
-      return;
-    }
-
-    if (
-      ["국어", "수학", "사회", "과학"].includes(selected.subject) &&
-      !selected.semester
-    ) {
-      alert("학기를 선택해 주세요.");
-      return;
-    }
-  }
-
-  try {
-    const parsed = new URL(url);
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw new Error();
-    }
-  } catch (error) {
-    alert("올바른 외부 링크를 입력해 주세요.");
-    return;
-  }
-
-  const data = new URLSearchParams();
-  data.append("password", password);
-  data.append("category", selected.category);
-  data.append("grade", selected.grade);
-  data.append("semester", selected.semester);
-  data.append("subject", selected.subject);
-  data.append("unit", selected.unit);
-  data.append("type", selected.type);
-  data.append("name", name);
-  data.append("note", note);
-  data.append("url", url);
-
-  saveButton.disabled = true;
-  saveButton.textContent = "등록 요청 중...";
-  message.textContent = "";
-
-  try {
-    await fetch(API_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: data
-    });
-
-    message.textContent =
-      "등록 요청을 보냈습니다. 스프레드시트에서 저장 여부를 확인해 주세요.";
-
-  } catch (error) {
-    message.textContent =
-      "전송에 실패했습니다. 인터넷 연결을 확인해 주세요.";
-  } finally {
-    saveButton.disabled = false;
-    saveButton.textContent = "자료 등록하기";
-  }
-}
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
+이 대화가 길어질수록 ChatGPT가 채팅 앞부분의 세부 내용을 놓칠 수 있습니다. 모든 대화에서 더 많은 맥락을 유지하려면 업그레이드하세요.
+
+
+
+
