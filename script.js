@@ -60,20 +60,19 @@ function searchResources() {
   const { grade, semester, subject, unit } = selections;
   const missing = [];
 
-  if (!grade) missing.push("학년");
   if (!subject) missing.push("과목");
-
+  const specialSubject = ["창체", "기타"].includes(subject);
+  if (!specialSubject && !grade) missing.push("학년");
   const semesterRequired = ["국어", "수학", "사회", "과학"];
-  if (semesterRequired.includes(subject) && !semester) {
-    missing.push("학기");
-  }
+  if (!specialSubject && semesterRequired.includes(subject) && !semester) missing.push("학기");
 
   if (missing.length > 0) {
     alert("다음 항목을 선택해 주세요.\n\n" + missing.join(", "));
     return;
   }
 
-  const params = new URLSearchParams({ grade, semester, subject });
+  const params = new URLSearchParams({ subject });
+  if (!specialSubject) { params.set("grade", grade); params.set("semester", semester); }
   if (unit) params.set("unit", unit);
 
   location.href = "results.html?" + params.toString();
