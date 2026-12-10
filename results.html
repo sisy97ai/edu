@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,14 +10,110 @@
   <title>교육자료실 검색 결과</title>
   <link rel="stylesheet" href="style.css">
   <style>
-  .results-table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
-  .results-table th,.results-table td{border:1px solid #cbd5e1;padding:10px 8px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
-  .results-table th{position:sticky;top:0;z-index:2;background:#edf2f8}
-  .results-table tbody tr:nth-child(even){background:#f5f8fc}
-  .results-table tbody tr:nth-child(odd){background:#fff}
-  .results-table td.note-cell{text-align:left}
-  .results-table button{padding:8px 10px;border:0;border-radius:6px;background:#2456a6;color:white;cursor:pointer;white-space:nowrap}
-  @media(max-width:700px){.results-table{min-width:950px}}
+    .results-toolbar {
+      display: flex;
+      justify-content: flex-start;
+      margin: 12px 0 18px;
+    }
+    .filter-area {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 12px;
+    }
+    .filter-item label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .filter-item select,
+    .keyword-input {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      height: 40px;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 14px;
+    }
+    .keyword-area {
+      margin: 12px 0 16px;
+    }
+    .result-count {
+      margin: 8px 0;
+      color: #475569;
+      font-size: 14px;
+    }
+    .table-wrap {
+      width: 100%;
+      max-height: 70vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #fff;
+      font-size: 13px;
+    }
+    .results-table th,
+    .results-table td {
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      padding: 9px 5px;
+      text-align: center;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+    .results-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #edf2f8;
+    }
+    .results-table tbody tr:nth-child(even) { background: #f5f8fc; }
+    .results-table tbody tr:nth-child(odd) { background: #fff; }
+    .results-table td.note-cell { text-align: left; }
+    .results-table button {
+      max-width: 100%;
+      padding: 7px 5px;
+      border: 0;
+      border-radius: 5px;
+      background: #2456a6;
+      color: white;
+      cursor: pointer;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+    }
+    .results-table col.grade { width: 5%; }
+    .results-table col.semester { width: 5%; }
+    .results-table col.subject { width: 8%; }
+    .results-table col.unit { width: 10%; }
+    .results-table col.name { width: 14%; }
+    .results-table col.type { width: 8%; }
+    .results-table col.note { width: 25%; }
+    .results-table col.open { width: 11%; }
+    .results-table col.qr { width: 14%; }
+
+    @media (max-width: 900px) {
+      .filter-area { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .results-table { font-size: 11px; }
+      .results-table th, .results-table td { padding: 7px 3px; }
+      .results-table button { font-size: 10px; padding: 6px 3px; }
+    }
+    @media (max-width: 560px) {
+      .filter-area { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .results-table { font-size: 10px; }
+      .results-table th, .results-table td { padding: 5px 2px; }
+      .results-table button { font-size: 9px; padding: 5px 2px; }
+    }
   </style>
 </head>
 <body>
@@ -27,12 +127,63 @@
   <section class="panel">
     <h2 id="resultTitle">자료 검색 결과</h2>
     <p id="resultDescription"></p>
-    <div style="overflow:auto; max-height:70vh;">
-      <table class="results-table"><thead><tr><th>학년</th><th>학기</th><th>과목</th><th>단원/영역</th><th>자료 이름</th><th>자료 종류</th><th>간단한 설명</th><th>자료 열기</th><th>QR코드로 보기</th></tr></thead><tbody id="resultList"></tbody></table>
+
+    <div class="results-toolbar">
+      <button class="search-btn" type="button" onclick="location.href='index.html'">
+        처음으로 돌아가기
+      </button>
     </div>
-    <button class="search-btn" onclick="location.href='index.html'">
-      처음으로 돌아가기
-    </button>
+
+    <div class="filter-area">
+      <div class="filter-item">
+        <label for="filterGrade">학년</label>
+        <select id="filterGrade"><option value="">전체 학년</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="filterSemester">학기</label>
+        <select id="filterSemester"><option value="">전체 학기</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="filterSubject">과목</label>
+        <select id="filterSubject"><option value="">전체 과목</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="filterUnit">단원/영역</label>
+        <select id="filterUnit"><option value="">전체 단원/영역</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="filterType">자료종류</label>
+        <select id="filterType"><option value="">전체 자료종류</option></select>
+      </div>
+    </div>
+
+    <div class="keyword-area">
+      <label for="keywordSearch"><strong>키워드 검색</strong></label>
+      <input id="keywordSearch" class="keyword-input" type="search"
+             placeholder="자료 이름이나 설명에 포함된 단어를 입력하세요.">
+    </div>
+
+    <p id="resultCount" class="result-count"></p>
+
+    <div class="table-wrap">
+      <table class="results-table">
+        <colgroup>
+          <col class="grade"><col class="semester"><col class="subject">
+          <col class="unit"><col class="name"><col class="type">
+          <col class="note"><col class="open"><col class="qr">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>학년</th><th>학기</th><th>과목</th><th>단원/영역</th>
+            <th>자료 이름</th><th>자료 종류</th><th>간단한 설명</th>
+            <th>자료 열기</th><th>QR코드로 보기</th>
+          </tr>
+        </thead>
+        <tbody id="resultList">
+          <tr><td colspan="9">자료를 불러오는 중입니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </main>
 
@@ -40,15 +191,25 @@
 const API_URL = "https://script.google.com/macros/s/AKfycbyhKqR4ggYqMefxz-hnMtJBAGx6rwE05yDZd4dTAldd-kiw93ahWtR6TheDlwgaa4bF/exec";
 
 const params = new URLSearchParams(location.search);
-const category = params.get("category");
-const grade = params.get("grade");
-const semester = params.get("semester");
-const subject = params.get("subject");
-const unit = params.get("unit");
+const initialCategory = params.get("category") || "";
+const initialGrade = params.get("grade") || "";
+const initialSemester = params.get("semester") || "";
+const initialSubject = params.get("subject") || "";
+const initialUnit = params.get("unit") || "";
 
 const title = document.getElementById("resultTitle");
 const description = document.getElementById("resultDescription");
 const resultList = document.getElementById("resultList");
+const resultCount = document.getElementById("resultCount");
+
+const filterGrade = document.getElementById("filterGrade");
+const filterSemester = document.getElementById("filterSemester");
+const filterSubject = document.getElementById("filterSubject");
+const filterUnit = document.getElementById("filterUnit");
+const filterType = document.getElementById("filterType");
+const keywordSearch = document.getElementById("keywordSearch");
+
+let allResources = [];
 
 function normalizeUnit(value) {
   return String(value || "").trim().replace(/\s/g, "");
@@ -59,83 +220,229 @@ function unitNumber(value) {
   return match ? Number(match[0]) : Number.MAX_SAFE_INTEGER;
 }
 
-if (category) {
-  title.textContent = category + " 자료실";
-} else if (["창체", "기타"].includes(subject)) {
-  title.textContent = subject + " 자료실";
-} else {
-  title.textContent = (grade || "") + "학년 " + (subject || "") + " 자료실";
-  const details = [];
-  if (semester) details.push(semester + "학기");
-  if (unit) details.push(unit);
-  description.textContent = details.join(" · ") || "전체 단원 자료";
+function uniqueValues(items, key) {
+  return [...new Set(items
+    .map(item => String(item[key] == null ? "" : item[key]).trim())
+    .filter(Boolean))];
+}
+
+function sortKorean(values) {
+  return values.sort((a, b) => a.localeCompare(b, "ko", { numeric: true }));
+}
+
+function setOptions(select, values, firstLabel, selectedValue) {
+  select.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = firstLabel;
+  select.appendChild(first);
+
+  values.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    select.appendChild(option);
+  });
+
+  if (selectedValue && values.includes(String(selectedValue))) {
+    select.value = String(selectedValue);
+  } else {
+    select.value = "";
+  }
+}
+
+function setupFilters() {
+  setOptions(filterGrade,
+    sortKorean(uniqueValues(allResources, "학년")),
+    "전체 학년", initialGrade);
+
+  setOptions(filterSemester,
+    sortKorean(uniqueValues(allResources, "학기")),
+    "전체 학기", initialSemester);
+
+  setOptions(filterSubject,
+    sortKorean(uniqueValues(allResources, "과목")),
+    "전체 과목", initialSubject || initialCategory);
+
+  setOptions(filterUnit,
+    sortKorean(uniqueValues(allResources, "단원")),
+    "전체 단원/영역", initialUnit);
+
+  setOptions(filterType,
+    sortKorean(uniqueValues(allResources, "자료종류")),
+    "전체 자료종류", "");
+}
+
+function sortResources(items) {
+  const selectedSubject = filterSubject.value;
+  const peArtMusic = {
+    "체육": ["표현", "게임", "기초운동", "경쟁", "도전", "건강", "안전"],
+    "미술": ["감상", "그리기", "만들기", "표현", "디자인"],
+    "음악": ["기악", "감상", "가창", "창작"]
+  };
+
+  if (peArtMusic[selectedSubject]) {
+    const order = peArtMusic[selectedSubject];
+    return items.sort((a, b) => {
+      const ai = order.indexOf(String(a["단원"] || ""));
+      const bi = order.indexOf(String(b["단원"] || ""));
+      const aOrder = ai < 0 ? 999 : ai;
+      const bOrder = bi < 0 ? 999 : bi;
+      return aOrder - bOrder ||
+        String(a["자료이름"] || "").localeCompare(String(b["자료이름"] || ""), "ko");
+    });
+  }
+
+  return items.sort((a, b) => {
+    const unitDiff = unitNumber(a["단원"]) - unitNumber(b["단원"]);
+    if (unitDiff !== 0) return unitDiff;
+    return String(a["자료이름"] || "").localeCompare(String(b["자료이름"] || ""), "ko");
+  });
+}
+
+function renderResources() {
+  const selectedGrade = filterGrade.value;
+  const selectedSemester = filterSemester.value;
+  const selectedSubject = filterSubject.value;
+  const selectedUnit = filterUnit.value;
+  const selectedType = filterType.value;
+  const keyword = keywordSearch.value.trim().toLocaleLowerCase();
+
+  let items = allResources.filter(item => {
+    if (selectedGrade && String(item["학년"] || "") !== selectedGrade) return false;
+    if (selectedSemester && String(item["학기"] || "") !== selectedSemester) return false;
+    if (selectedSubject && String(item["과목"] || "") !== selectedSubject) return false;
+    if (selectedUnit && normalizeUnit(item["단원"]) !== normalizeUnit(selectedUnit)) return false;
+    if (selectedType && String(item["자료종류"] || "") !== selectedType) return false;
+
+    if (keyword) {
+      const searchable = [
+        item["자료ID"], item["학년"], item["학기"], item["과목"],
+        item["단원"], item["자료종류"], item["자료이름"], item["비고"]
+      ].join(" ").toLocaleLowerCase();
+      if (!searchable.includes(keyword)) return false;
+    }
+    return true;
+  });
+
+  items = sortResources(items);
+
+  resultList.innerHTML = "";
+  resultCount.textContent = "검색 결과 " + items.length + "개";
+
+  if (items.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 9;
+    td.textContent = "조건에 맞는 자료가 없습니다.";
+    tr.appendChild(td);
+    resultList.appendChild(tr);
+    return;
+  }
+
+  items.forEach(item => {
+    const tr = document.createElement("tr");
+    const values = [
+      item["학년"] ? item["학년"] + "학년" : "-",
+      item["학기"] ? item["학기"] + "학기" : "-",
+      item["과목"] || "",
+      item["단원"] || "",
+      item["자료이름"] || "이름 없는 자료",
+      item["자료종류"] || "",
+      item["비고"] || ""
+    ];
+
+    values.forEach((value, index) => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      if (index === 6) td.className = "note-cell";
+      tr.appendChild(td);
+    });
+
+    const linkCell = document.createElement("td");
+    if (item["외부링크"]) {
+      const open = document.createElement("button");
+      open.type = "button";
+      open.textContent = "자료 열기";
+      open.addEventListener("click", () => {
+        window.open(item["외부링크"], "_blank", "noopener");
+      });
+      linkCell.appendChild(open);
+    } else {
+      linkCell.textContent = "-";
+    }
+    tr.appendChild(linkCell);
+
+    const qrCell = document.createElement("td");
+    if (item["외부링크"]) {
+      const qr = document.createElement("button");
+      qr.type = "button";
+      qr.textContent = "QR코드로 보기";
+      qr.addEventListener("click", () => {
+        window.open("qr.html?url=" + encodeURIComponent(item["외부링크"]), "_blank", "noopener");
+      });
+      qrCell.appendChild(qr);
+    } else {
+      qrCell.textContent = "-";
+    }
+    tr.appendChild(qrCell);
+
+    resultList.appendChild(tr);
+  });
 }
 
 async function loadResources() {
-  resultList.textContent = "자료를 불러오는 중입니다.";
+  resultList.innerHTML = '<tr><td colspan="9">자료를 불러오는 중입니다.</td></tr>';
 
   try {
     const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("서버 응답 오류");
+
     const result = await response.json();
+    if (!result.success) throw new Error("자료를 불러오지 못했습니다.");
 
-    if (!result.success) {
-      throw new Error("자료를 불러오지 못했습니다.");
+    allResources = result.data || [];
+
+    if (initialCategory && !initialSubject) {
+      // category 값으로 들어온 기존 주소도 과목 필터에 반영
+      filterSubject.value = initialCategory;
     }
 
-    let items = result.data || [];
+    setupFilters();
 
-    if (category) {
-      items = items.filter(item => item["과목"] === category);
-    } else if (["창체", "기타"].includes(subject)) {
-      items = items.filter(item => item["과목"] === subject);
-    } else {
-      items = items.filter(item =>
-        String(item["학년"]) === String(grade) &&
-        String(item["과목"]) === String(subject) &&
-        (!["국어", "수학", "사회", "과학"].includes(subject) ||
-          String(item["학기"]) === String(semester)) &&
-        (!unit || normalizeUnit(item["단원"]) === normalizeUnit(unit))
-      );
+    title.textContent = initialCategory
+      ? initialCategory + " 자료실"
+      : (initialSubject === "창체" || initialSubject === "기타")
+        ? initialSubject + " 자료실"
+        : "교육자료실 검색 결과";
 
-      // 단원/영역 순서대로 정렬. 숫자 단원은 1, 2, 3 ... 오름차순.
-      if (["체육", "미술", "음악"].includes(subject)) {
-        const order = {
-          "체육": ["표현", "게임", "기초운동", "경쟁", "도전", "건강", "안전"],
-          "미술": ["감상", "그리기", "만들기", "표현", "디자인"],
-          "음악": ["기악", "감상", "가창", "창작"]
-        }[subject];
-        items.sort((a, b) => {
-          const ai = order.indexOf(String(a["단원"] || ""));
-          const bi = order.indexOf(String(b["단원"] || ""));
-          return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
-        });
-      } else {
-        items.sort((a, b) => unitNumber(a["단원"]) - unitNumber(b["단원"]));
-      }
-    }
+    updateDescription();
 
-    resultList.innerHTML = "";
+    [filterGrade, filterSemester, filterSubject, filterUnit, filterType]
+      .forEach(select => select.addEventListener("change", renderResources));
 
-    if (items.length === 0) {
-      resultList.textContent = "등록된 자료가 없습니다.";
-      return;
-    }
+    keywordSearch.addEventListener("input", renderResources);
 
-    items.forEach(item => {
-      const tr = document.createElement("tr");
-      const vals = [item["학년"] ? item["학년"] + "학년" : "-", item["학기"] ? item["학기"] + "학기" : "-", item["과목"] || "", item["단원"] || "", item["자료이름"] || "이름 없는 자료", item["자료종류"] || "", item["비고"] || ""];
-      vals.forEach((value, i) => { const td=document.createElement("td"); td.textContent=value; if(i===6) td.className="note-cell"; tr.appendChild(td); });
-      const linkCell=document.createElement("td"); const open=document.createElement("button"); open.textContent="자료 열기"; open.onclick=()=>window.open(item["외부링크"],"_blank","noopener"); linkCell.appendChild(open); tr.appendChild(linkCell);
-      const qrCell=document.createElement("td"); const qr=document.createElement("button"); qr.textContent="QR코드로 보기"; qr.onclick=()=>window.open("qr.html?url="+encodeURIComponent(item["외부링크"]||""),"_blank"); qrCell.appendChild(qr); tr.appendChild(qrCell);
-      resultList.appendChild(tr);
-    });
-
+    renderResources();
   } catch (error) {
-    resultList.textContent =
-      "자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    resultList.innerHTML = '<tr><td colspan="9">자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</td></tr>';
     console.error(error);
   }
 }
+
+function updateDescription() {
+  const details = [];
+  if (filterGrade.value) details.push(filterGrade.value + "학년");
+  if (filterSemester.value) details.push(filterSemester.value + "학기");
+  if (filterSubject.value) details.push(filterSubject.value);
+  if (filterUnit.value) details.push(filterUnit.value);
+  description.textContent = details.length
+    ? details.join(" · ") + " 자료"
+    : "필터를 선택하거나 키워드를 입력해 자료를 찾아보세요.";
+}
+
+[filterGrade, filterSemester, filterSubject, filterUnit, filterType]
+  .forEach(select => select.addEventListener("change", updateDescription));
 
 loadResources();
 </script>
