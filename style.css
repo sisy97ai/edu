@@ -1,133 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교육자료실</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .site-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 0;
+    }
+    .admin-gear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #d5deeb;
+      border-radius: 50%;
+      background: #fff;
+      color: #52627a;
+      font-size: 17px;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .admin-gear:hover {
+      background: #eef3f9;
+    }
+  </style>
+</head>
+<body>
 
-* {
-  box-sizing: border-box;
-}
+<header>
+  <h1 class="site-title">
+    교육자료실
+    <a class="admin-gear"
+       href="https://script.google.com/macros/s/AKfycbyhKqR4ggYqMefxz-hnMtJBAGx6rwE05yDZd4dTAldd-kiw93ahWtR6TheDlwgaa4bF/exec?page=admin"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="관리자 페이지"
+       title="관리자 페이지">⚙</a>
+  </h1>
+  <p>즐겁고 유익한 수업을 위한 교육 자료 모음</p>
+</header>
 
-body {
-  margin: 0;
-  font-family: "Malgun Gothic", sans-serif;
-  background: #f5f7fb;
-  color: #263449;
-}
+<main class="container">
 
-header {
-  background: #ffffff;
-  padding: 32px 20px;
-  text-align: center;
-  border-bottom: 1px solid #e5eaf1;
-}
+  <section class="panel">
+    <h2>학년 선택</h2>
+    <div class="button-group" id="grade">
+      <button class="choice-btn" data-value="3">3학년</button>
+      <button class="choice-btn" data-value="4">4학년</button>
+      <button class="choice-btn" data-value="5">5학년</button>
+      <button class="choice-btn" data-value="6">6학년</button>
+    </div>
+  </section>
 
-header h1 {
-  margin: 0;
-  font-size: 32px;
-  color: #2457a7;
-}
+  <section class="panel">
+    <h2>학기 선택</h2>
+    <div class="button-group" id="semester">
+      <button class="choice-btn" data-value="1">1학기</button>
+      <button class="choice-btn" data-value="2">2학기</button>
+    </div>
+  </section>
 
-header p {
-  color: #718096;
-  margin: 10px 0 0;
-}
+  <section class="panel">
+    <h2>과목 선택</h2>
+    <div class="button-group" id="subject">
+      <button class="choice-btn" data-value="국어">국어</button>
+      <button class="choice-btn" data-value="수학">수학</button>
+      <button class="choice-btn" data-value="사회">사회</button>
+      <button class="choice-btn" data-value="과학">과학</button>
+      <button class="choice-btn" data-value="도덕">도덕</button>
+      <button class="choice-btn" data-value="체육">체육</button>
+      <button class="choice-btn" data-value="미술">미술</button>
+      <button class="choice-btn" data-value="음악">음악</button>
+      <button class="choice-btn" data-value="실과">실과</button>
+      <button class="choice-btn" data-value="창체">창체</button>
+      <button class="choice-btn" data-value="기타">기타</button>
+    </div>
+  </section>
 
-.container {
-  max-width: 1000px;
-  margin: 30px auto;
-  padding: 20px;
-}
+  <section class="panel">
+    <h2>단원 선택 (선택 사항)</h2>
+    <div class="button-group" id="unit">
+      <button class="choice-btn" data-value="1단원">1단원</button>
+      <button class="choice-btn" data-value="2단원">2단원</button>
+      <button class="choice-btn" data-value="3단원">3단원</button>
+      <button class="choice-btn" data-value="4단원">4단원</button>
+      <button class="choice-btn" data-value="5단원">5단원</button>
+      <button class="choice-btn" data-value="6단원">6단원</button>
+      <button class="choice-btn" data-value="학기총정리">학기총정리</button>
+    </div>
 
-.panel {
-  background: white;
-  padding: 25px;
-  margin-bottom: 22px;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-}
+    <button class="search-btn" onclick="searchResources()">
+      검색하기
+    </button>
+  </section>
 
-.panel h2 {
-  font-size: 19px;
-  margin: 0 0 18px;
-}
+</main>
 
-.button-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.choice-btn {
-  padding: 13px 20px;
-  border: 1px solid #d5deeb;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #34445c;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.choice-btn:hover {
-  background: #edf3ff;
-}
-
-.choice-btn.selected {
-  background: #2864c5;
-  border-color: #2864c5;
-  color: white;
-}
-
-.search-btn {
-  display: block;
-  width: 100%;
-  padding: 17px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 12px;
-  background: #2457a7;
-  color: white;
-  font-size: 19px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.search-btn:hover {
-  background: #194783;
-}
-
-.quick-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.quick-card {
-  padding: 25px;
-  background: white;
-  border: 1px solid #e1e8f1;
-  border-radius: 15px;
-  text-align: center;
-  cursor: pointer;
-  font-size: 19px;
-  font-weight: bold;
-  color: #2457a7;
-}
-
-.quick-card:hover {
-  background: #edf3ff;
-}
-
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 26px;
-  }
-
-  .container {
-    padding: 12px;
-  }
-
-  .panel {
-    padding: 18px;
-  }
-
-  .choice-btn {
-    padding: 12px 15px;
-  }
-}
-
+<script src="script.js"></script>
+</body>
+</html>
