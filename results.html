@@ -29,7 +29,7 @@
       margin: 10px 0 0;
     }
     .container {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 30px auto;
       padding: 0 20px 30px;
     }
@@ -135,6 +135,31 @@
     .results-table tbody tr:nth-child(even) { background: #f5f8fc; }
     .results-table tbody tr:nth-child(odd) { background: #fff; }
     .results-table td.note-cell { text-align: left; }
+    .note-clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .results-table button.name-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      width: auto;
+      color: #2457a7;
+      font-weight: bold;
+      font-size: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .results-table button.name-link:hover {
+      color: #173d7a;
+      background: none;
+    }
     .action-btn-group {
       display: flex;
       flex-direction: row;
@@ -142,7 +167,7 @@
       align-items: stretch;
       justify-content: center;
     }
-    .results-table button {
+    .results-table button.table-btn {
       flex: 1 1 0;
       min-width: 0;
       padding: 6px 3px;
@@ -155,7 +180,7 @@
       font-size: 11.5px;
       font-weight: 600;
     }
-    .results-table button:hover {
+    .results-table button.table-btn:hover {
       background: #194783;
     }
     .results-table button.qr-btn {
@@ -164,26 +189,106 @@
     .results-table button.qr-btn:hover {
       background: #355078;
     }
-    .results-table col.grade { width: 6%; }
-    .results-table col.semester { width: 6%; }
-    .results-table col.subject { width: 8%; }
-    .results-table col.unit { width: 10%; }
+    .results-table button.edit-btn {
+      width: 100%;
+      padding: 7px 4px;
+      border: 0;
+      border-radius: 6px;
+      background: #64748b;
+      color: #fff;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .results-table button.edit-btn:hover {
+      background: #475569;
+    }
+    .results-table col.grade { width: 5.5%; }
+    .results-table col.semester { width: 5.5%; }
+    .results-table col.subject { width: 7.5%; }
+    .results-table col.unit { width: 9.5%; }
     .results-table col.name { width: 15%; }
-    .results-table col.type { width: 8%; }
-    .results-table col.note { width: 29%; }
-    .results-table col.resource { width: 18%; }
+    .results-table col.type { width: 7.5%; }
+    .results-table col.note { width: 26.5%; }
+    .results-table col.resource { width: 16%; }
+    .results-table col.manage { width: 7%; }
+
+    /* 상세 설명 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      max-width: 520px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      text-align: left;
+    }
+    .modal-card h3 {
+      margin: 0 0 10px;
+      color: #2457a7;
+      font-size: 19px;
+      overflow-wrap: anywhere;
+    }
+    .modal-meta {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .modal-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #263449;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      min-height: 40px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #2457a7;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-actions button.close-btn {
+      background: #64748b;
+    }
 
     @media (max-width: 900px) {
       .filter-area { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .results-table { font-size: 11px; }
       .results-table th, .results-table td { padding: 7px 3px; }
-      .results-table button { font-size: 10px; padding: 5px 2px; }
+      .results-table button.table-btn,
+      .results-table button.edit-btn { font-size: 10px; padding: 5px 2px; }
     }
     @media (max-width: 560px) {
       .filter-area { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .results-table { font-size: 10px; }
       .results-table th, .results-table td { padding: 5px 2px; }
-      .results-table button { font-size: 9px; padding: 4px 1px; }
+      .results-table button.table-btn,
+      .results-table button.edit-btn { font-size: 9px; padding: 4px 1px; }
     }
   </style>
 </head>
@@ -241,22 +346,34 @@
         <colgroup>
           <col class="grade"><col class="semester"><col class="subject">
           <col class="unit"><col class="name"><col class="type">
-          <col class="note"><col class="resource">
+          <col class="note"><col class="resource"><col class="manage">
         </colgroup>
         <thead>
           <tr>
             <th>학년</th><th>학기</th><th>과목</th><th>단원/영역</th>
             <th>자료 이름</th><th>자료 종류</th><th>간단한 설명</th>
-            <th>자료</th>
+            <th>자료</th><th>수정</th>
           </tr>
         </thead>
         <tbody id="resultList">
-          <tr><td colspan="8">자료를 불러오는 중입니다.</td></tr>
+          <tr><td colspan="9">자료를 불러오는 중입니다.</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 </main>
+
+<div id="detailModal" class="modal-backdrop" onclick="if(event.target===this)closeDetailModal()">
+  <div class="modal-card">
+    <h3 id="modalTitle"></h3>
+    <div id="modalMeta" class="modal-meta"></div>
+    <div id="modalBody" class="modal-body"></div>
+    <div class="modal-actions">
+      <button type="button" id="modalOpenLinkBtn">자료 열기</button>
+      <button type="button" class="close-btn" onclick="closeDetailModal()">닫기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbyhKqR4ggYqMefxz-hnMtJBAGx6rwE05yDZd4dTAldd-kiw93ahWtR6TheDlwgaa4bF/exec";
@@ -373,6 +490,31 @@ function sortResources(items) {
   });
 }
 
+function openDetailModal(item) {
+  document.getElementById("modalTitle").textContent = item["자료이름"] || "이름 없는 자료";
+  const metaParts = [];
+  if (item["학년"]) metaParts.push(item["학년"] + "학년");
+  if (item["학기"]) metaParts.push(item["학기"] + "학기");
+  if (item["과목"]) metaParts.push(item["과목"]);
+  if (item["단원"]) metaParts.push(item["단원"]);
+  if (item["자료종류"]) metaParts.push(item["자료종류"]);
+  document.getElementById("modalMeta").textContent = metaParts.join(" · ");
+  document.getElementById("modalBody").textContent = item["비고"] || "(등록된 설명이 없습니다.)";
+
+  const openBtn = document.getElementById("modalOpenLinkBtn");
+  if (item["외부링크"]) {
+    openBtn.style.display = "block";
+    openBtn.onclick = () => window.open(item["외부링크"], "_blank", "noopener");
+  } else {
+    openBtn.style.display = "none";
+  }
+  document.getElementById("detailModal").style.display = "flex";
+}
+
+function closeDetailModal() {
+  document.getElementById("detailModal").style.display = "none";
+}
+
 function renderResources() {
   const selectedGrade = filterGrade.value;
   const selectedSemester = filterSemester.value;
@@ -406,7 +548,7 @@ function renderResources() {
   if (items.length === 0) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 8;
+    td.colSpan = 9;
     td.textContent = "조건에 맞는 자료가 없습니다.";
     tr.appendChild(td);
     resultList.appendChild(tr);
@@ -415,23 +557,45 @@ function renderResources() {
 
   items.forEach(item => {
     const tr = document.createElement("tr");
-    const values = [
+
+    // 학년, 학기, 과목, 단원/영역
+    [
       item["학년"] ? item["학년"] + "학년" : "-",
       item["학기"] ? item["학기"] + "학기" : "-",
       item["과목"] || "",
-      item["단원"] || "",
-      item["자료이름"] || "이름 없는 자료",
-      item["자료종류"] || "",
-      item["비고"] || ""
-    ];
-
-    values.forEach((value, index) => {
+      item["단원"] || ""
+    ].forEach(val => {
       const td = document.createElement("td");
-      td.textContent = value;
-      if (index === 6) td.className = "note-cell";
+      td.textContent = val;
       tr.appendChild(td);
     });
 
+    // 자료 이름 (클릭 시 전체 설명 팝업)
+    const nameTd = document.createElement("td");
+    const nameBtn = document.createElement("button");
+    nameBtn.type = "button";
+    nameBtn.className = "name-link";
+    nameBtn.textContent = item["자료이름"] || "이름 없는 자료";
+    nameBtn.title = "클릭하여 전체 설명 보기";
+    nameBtn.addEventListener("click", () => openDetailModal(item));
+    nameTd.appendChild(nameBtn);
+    tr.appendChild(nameTd);
+
+    // 자료 종류
+    const typeTd = document.createElement("td");
+    typeTd.textContent = item["자료종류"] || "";
+    tr.appendChild(typeTd);
+
+    // 간단한 설명 (최대 5줄 제한)
+    const noteTd = document.createElement("td");
+    noteTd.className = "note-cell";
+    const noteDiv = document.createElement("div");
+    noteDiv.className = "note-clamp";
+    noteDiv.textContent = item["비고"] || "";
+    noteTd.appendChild(noteDiv);
+    tr.appendChild(noteTd);
+
+    // 자료 (자료 열기 / QR코드로 보기)
     const resourceCell = document.createElement("td");
     if (item["외부링크"]) {
       const btnGroup = document.createElement("div");
@@ -439,6 +603,7 @@ function renderResources() {
 
       const open = document.createElement("button");
       open.type = "button";
+      open.className = "table-btn";
       open.innerHTML = "자료<br>열기";
       open.addEventListener("click", () => {
         window.open(item["외부링크"], "_blank", "noopener");
@@ -446,7 +611,7 @@ function renderResources() {
 
       const qr = document.createElement("button");
       qr.type = "button";
-      qr.className = "qr-btn";
+      qr.className = "table-btn qr-btn";
       qr.innerHTML = "QR코드로<br>보기";
       qr.addEventListener("click", () => {
         window.open("qr.html?url=" + encodeURIComponent(item["외부링크"]), "_blank", "noopener");
@@ -460,12 +625,29 @@ function renderResources() {
     }
     tr.appendChild(resourceCell);
 
+    // 수정 (관리자 수정 페이지로 이동)
+    const editCell = document.createElement("td");
+    if (item["자료ID"]) {
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "edit-btn";
+      editBtn.textContent = "수정";
+      editBtn.addEventListener("click", () => {
+        const adminEditUrl = API_URL + "?page=admin&editId=" + encodeURIComponent(item["자료ID"]);
+        window.open(adminEditUrl, "_blank", "noopener");
+      });
+      editCell.appendChild(editBtn);
+    } else {
+      editCell.textContent = "-";
+    }
+    tr.appendChild(editCell);
+
     resultList.appendChild(tr);
   });
 }
 
 async function loadResources() {
-  resultList.innerHTML = '<tr><td colspan="8">자료를 불러오는 중입니다.</td></tr>';
+  resultList.innerHTML = '<tr><td colspan="9">자료를 불러오는 중입니다.</td></tr>';
 
   try {
     const response = await fetch(API_URL);
@@ -497,7 +679,7 @@ async function loadResources() {
 
     renderResources();
   } catch (error) {
-    resultList.innerHTML = '<tr><td colspan="8">자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</td></tr>';
+    resultList.innerHTML = '<tr><td colspan="9">자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</td></tr>';
     console.error(error);
   }
 }
