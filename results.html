@@ -6,6 +6,59 @@
   <title>교육자료실 검색 결과</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f7fb;
+      color: #263449;
+    }
+    header {
+      background: #ffffff;
+      padding: 32px 20px;
+      text-align: center;
+      border-bottom: 1px solid #e5eaf1;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #2457a7;
+    }
+    header p {
+      color: #718096;
+      margin: 10px 0 0;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 30px auto;
+      padding: 0 20px 30px;
+    }
+    .panel {
+      background: #ffffff;
+      padding: 25px 28px;
+      margin-bottom: 22px;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+    .panel h2 {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+    .search-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #2457a7;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .search-btn:hover {
+      background: #194783;
+    }
     .results-toolbar {
       display: flex;
       justify-content: flex-start;
@@ -31,12 +84,17 @@
       height: 40px;
       padding: 7px 9px;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border-radius: 8px;
       background: #fff;
       font-size: 14px;
     }
     .keyword-area {
       margin: 12px 0 16px;
+    }
+    .keyword-area label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
     }
     .result-count {
       margin: 8px 0;
@@ -49,6 +107,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       border: 1px solid #cbd5e1;
+      border-radius: 8px;
     }
     .results-table {
       width: 100%;
@@ -78,46 +137,53 @@
     .results-table td.note-cell { text-align: left; }
     .action-btn-group {
       display: flex;
-      flex-direction: column;
-      gap: 5px;
+      flex-direction: row;
+      gap: 4px;
       align-items: stretch;
+      justify-content: center;
     }
     .results-table button {
-      width: 100%;
-      max-width: 100%;
-      padding: 7px 5px;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 6px 3px;
       border: 0;
-      border-radius: 5px;
+      border-radius: 6px;
       background: #2456a6;
       color: white;
       cursor: pointer;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      font-size: 12px;
+      line-height: 1.25;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .results-table button:hover {
+      background: #194783;
     }
     .results-table button.qr-btn {
       background: #476899;
     }
+    .results-table button.qr-btn:hover {
+      background: #355078;
+    }
     .results-table col.grade { width: 6%; }
     .results-table col.semester { width: 6%; }
     .results-table col.subject { width: 8%; }
-    .results-table col.unit { width: 11%; }
-    .results-table col.name { width: 16%; }
-    .results-table col.type { width: 9%; }
-    .results-table col.note { width: 28%; }
-    .results-table col.resource { width: 16%; }
+    .results-table col.unit { width: 10%; }
+    .results-table col.name { width: 15%; }
+    .results-table col.type { width: 8%; }
+    .results-table col.note { width: 29%; }
+    .results-table col.resource { width: 18%; }
 
     @media (max-width: 900px) {
       .filter-area { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .results-table { font-size: 11px; }
       .results-table th, .results-table td { padding: 7px 3px; }
-      .results-table button { font-size: 10px; padding: 6px 3px; }
+      .results-table button { font-size: 10px; padding: 5px 2px; }
     }
     @media (max-width: 560px) {
       .filter-area { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .results-table { font-size: 10px; }
       .results-table th, .results-table td { padding: 5px 2px; }
-      .results-table button { font-size: 9px; padding: 5px 2px; }
+      .results-table button { font-size: 9px; padding: 4px 1px; }
     }
   </style>
 </head>
@@ -373,7 +439,7 @@ function renderResources() {
 
       const open = document.createElement("button");
       open.type = "button";
-      open.textContent = "자료 열기";
+      open.innerHTML = "자료<br>열기";
       open.addEventListener("click", () => {
         window.open(item["외부링크"], "_blank", "noopener");
       });
@@ -381,7 +447,7 @@ function renderResources() {
       const qr = document.createElement("button");
       qr.type = "button";
       qr.className = "qr-btn";
-      qr.textContent = "QR코드로 보기";
+      qr.innerHTML = "QR코드로<br>보기";
       qr.addEventListener("click", () => {
         window.open("qr.html?url=" + encodeURIComponent(item["외부링크"]), "_blank", "noopener");
       });
