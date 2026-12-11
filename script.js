@@ -6,9 +6,9 @@ const selections = {
 };
 
 const areaOptions = {
-  "체육": ["표현", "게임", "기초운동", "경쟁", "도전", "건강", "안전"],
-  "미술": ["감상", "그리기", "만들기", "표현", "디자인"],
-  "음악": ["기악", "감상", "가창", "창작"]
+  "체육": ["표현", "게임", "기초운동", "경쟁", "도전", "건강", "안전", "학기총정리"],
+  "미술": ["감상", "그리기", "만들기", "표현", "디자인", "학기총정리"],
+  "음악": ["기악", "감상", "가창", "창작", "학기총정리"]
 };
 
 // 선택 버튼 색상 및 선택값 관리
@@ -30,9 +30,15 @@ document.querySelectorAll(".button-group").forEach(group => {
 function updateUnitButtons() {
   const unitGroup = document.getElementById("unit");
   const subject = selections.subject;
-  const choices = areaOptions[subject]
-    ? areaOptions[subject]
-    : ["1단원", "2단원", "3단원", "4단원", "5단원", "6단원", "7단원", "8단원"];
+  let choices;
+
+  if (areaOptions[subject]) {
+    choices = areaOptions[subject];
+  } else if (subject === "도덕") {
+    choices = ["1단원", "2단원", "3단원", "4단원", "5단원", "6단원", "7단원", "8단원", "학기총정리"];
+  } else {
+    choices = ["1단원", "2단원", "3단원", "4단원", "5단원", "6단원", "학기총정리"];
+  }
 
   const heading = unitGroup.parentElement.querySelector("h2");
   heading.textContent = areaOptions[subject] ? "영역 선택 (선택 사항)" : "단원 선택 (선택 사항)";
